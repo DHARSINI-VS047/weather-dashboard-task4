@@ -2,15 +2,15 @@
 
 ## Project Overview
 
-The Weather Dashboard is a responsive web application developed using HTML, CSS, and JavaScript. It allows users to search for a city and view its current weather information using the Open-Meteo REST API.
+The Weather Dashboard is a responsive web application that allows users to search for a city and view its current weather information. It uses asynchronous JavaScript and REST APIs to retrieve real-time weather data from Open-Meteo.
 
 ## Live Demo
 
-[Click here to view the Weather Dashboard](https://dharsini-vs047.github.io/weather-dashboard-task4/)
+[View Weather Dashboard](https://dharsini-vs047.github.io/weather-dashboard-task4/)
 
 ## GitHub Repository
 
-[View Source Code on GitHub](https://github.com/DHARSINI-VS047/weather-dashboard-task4)
+[View Source Code](https://github.com/DHARSINI-VS047/weather-dashboard-task4)
 
 ## Features
 
@@ -20,8 +20,8 @@ The Weather Dashboard is a responsive web application developed using HTML, CSS,
 - Display feels-like temperature.
 - Show weather conditions.
 - Validate invalid city names.
-- Handle API errors.
-- Responsive user interface.
+- Handle API and network errors.
+- Responsive design for different screen sizes.
 
 ## Technologies Used
 
@@ -34,62 +34,68 @@ The Weather Dashboard is a responsive web application developed using HTML, CSS,
 
 ## API Used
 
-**Geocoding API:**  
-https://geocoding-api.open-meteo.com/
+**1. Geocoding API**
 
-**Weather Forecast API:**  
-https://api.open-meteo.com/
+Used to find the latitude and longitude of a searched city.
+
+`https://geocoding-api.open-meteo.com/v1/search`
+
+**2. Weather Forecast API**
+
+Used to retrieve current weather information.
+
+`https://api.open-meteo.com/v1/forecast`
 
 ## Screenshots
 
 ### 1. Home Page
 
-![Weather Dashboard Home Page](screenshots/01-home-page.png)
+![Weather Dashboard Home Page](01-home-page.png)
 
 ### 2. Chennai Weather Details
 
-![Chennai Weather Details](screenshots/02-chennai-weather.png)
+![Chennai Weather Details](02-chennai-weather.png)
 
 ### 3. Invalid Input Validation
 
-![Invalid Input Validation](screenshots/03-invalid-input.png)
+![Invalid Input Validation](03-invalid-input.png)
 
 ## Project Structure
 
 ```text
 weather-dashboard-task4/
 │
-├── index.html
-├── style.css
-├── script.js
+├── 01-home-page.png
+├── 02-chennai-weather.png
+├── 03-invalid-input.png
 ├── README.md
-│
-└── screenshots/
-    ├── 01-home-page.png
-    ├── 02-chennai-weather.png
-    └── 03-invalid-input.png
+├── index.html
+├── script.js
+└── style.css
 ```
 
-## How to Run
+## How to Run the Project
 
-1. Download or clone this repository.
+1. Download or clone the repository.
 2. Open the project folder in Visual Studio Code.
-3. Open `index.html` in a web browser.
-4. Enter a city name, such as Chennai.
+3. Open `index.html` in a browser.
+4. Enter a city name in the search box.
 5. Click the Search button to view weather information.
 
 ## Learning Outcomes
 
 - Understanding asynchronous JavaScript.
-- Working with RESTful APIs.
-- Using Fetch API and Async/Await.
-- Processing JSON responses.
-- Performing input validation.
-- Updating webpage content dynamically.
-- Handling API errors.
+- Working with Fetch API.
+- Using async and await.
+- Fetching data from REST APIs.
+- Handling JSON responses.
+- Implementing error handling and input validation.
+- Creating a responsive web application.
 
-## Project Status
+## Internship Details
 
-**Completed**
+**Program:** VirtualWorks Full Stack Development Internship Program
 
-Developed as part of the VirtualWorks Full Stack Development Internship Program.
+**Task:** Task 4 – Weather Dashboard
+
+**Status:** Completed
