@@ -44,15 +44,15 @@ https://api.open-meteo.com/
 
 ### 1. Home Page
 
-![Weather Dashboard Home Page](01-home-page.png)
+![Weather Dashboard Home Page](screenshots/01-home-page.png)
 
 ### 2. Chennai Weather Details
 
-![Chennai Weather Details](02-chennai-weather.png)
+![Chennai Weather Details](screenshots/02-chennai-weather.png)
 
 ### 3. Invalid Input Validation
 
-![Invalid Input Validation](03-invalid-input.png)
+![Invalid Input Validation](screenshots/03-invalid-input.png)
 
 ## Project Structure
 
