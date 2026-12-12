@@ -1,0 +1,148 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #eef2f7;
+    color: #222;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 650px;
+    background: white;
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    color: #253b80;
+    margin-bottom: 10px;
+}
+
+header p {
+    color: #666;
+    line-height: 1.5;
+}
+
+.search-section form {
+    display: flex;
+    gap: 10px;
+}
+
+input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    font-size: 16px;
+}
+
+button {
+    padding: 13px 22px;
+    background: #253b80;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:hover {
+    background: #17295e;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+#message {
+    text-align: center;
+    margin: 18px 0;
+    color: #555;
+    min-height: 20px;
+}
+
+.weather-card {
+    text-align: center;
+    padding: 25px 10px;
+}
+
+.weather-card h2 {
+    color: #253b80;
+    font-size: 28px;
+}
+
+.temperature {
+    font-size: 55px;
+    font-weight: bold;
+    margin: 20px 0;
+    color: #253b80;
+}
+
+.weather-details {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.detail {
+    background: #eef2f7;
+    padding: 18px 8px;
+    border-radius: 9px;
+}
+
+.detail h3 {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 10px;
+}
+
+.detail p {
+    font-size: 18px;
+    font-weight: bold;
+    color: #253b80;
+}
+
+footer {
+    text-align: center;
+    margin-top: 30px;
+    color: #888;
+    font-size: 13px;
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 22px 15px;
+    }
+
+    .search-section form {
+        flex-direction: column;
+    }
+
+    button {
+        width: 100%;
+    }
+
+    .weather-details {
+        grid-template-columns: 1fr;
+    }
+}
