@@ -1,28 +1,35 @@
 
+console.log("Weather Dashboard - Updated JavaScript Loaded");
+
 const weatherForm = document.getElementById("weatherForm");
 const cityInput = document.getElementById("cityInput");
 const searchButton = document.getElementById("searchButton");
 const message = document.getElementById("message");
 const weatherCard = document.getElementById("weatherCard");
 
+let searchNumber = 0;
+
+// Handle search form
 weatherForm.addEventListener("submit", async function (event) {
     event.preventDefault();
 
     const city = cityInput.value.trim();
 
-    // Clear previous result immediately
+    // Hide and clear old weather immediately
     weatherCard.hidden = true;
+    weatherCard.style.display = "none";
     message.textContent = "";
 
     // Reject empty input
-    if (!city) {
+    if (city.length === 0) {
         message.textContent = "Please enter a city name.";
         return;
     }
 
-    // Reject numbers and symbols without letters
+    // Reject numbers-only or symbols-only input
     if (!/\p{L}/u.test(city)) {
-        message.textContent = "Please enter a valid city name, not numbers.";
+        message.textContent =
+            "Invalid city name. Please enter a valid city.";
         return;
     }
 
@@ -30,36 +37,40 @@ weatherForm.addEventListener("submit", async function (event) {
 });
 
 async function getWeather(city) {
+
+    const currentSearch = ++searchNumber;
+
     searchButton.disabled = true;
     message.textContent = "Fetching weather data...";
 
     try {
-        // Find the city
+
+        // STEP 1: Find the city
         const geoUrl =
             `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=10&language=en&format=json`;
 
         const geoResponse = await fetch(geoUrl);
 
         if (!geoResponse.ok) {
-            throw new Error("Unable to connect to the location service.");
+            throw new Error("Unable to connect to location service.");
         }
 
         const geoData = await geoResponse.json();
 
+        // STEP 2: Check whether city exists
         if (!geoData.results || geoData.results.length === 0) {
             throw new Error("City not found. Please try another city.");
         }
 
-        // Find exact city name match
+        // Ignore an older search if a newer one was submitted
+        if (currentSearch !== searchNumber) return;
+
+        // Prefer an exact city-name match; otherwise use the best API result
         const location = geoData.results.find(
             item => item.name.toLowerCase() === city.toLowerCase()
-        );
+        ) || geoData.results[0];
 
-        if (!location) {
-            throw new Error("Exact city name not found. Please try again.");
-        }
-
-        // Fetch weather
+        // STEP 3: Fetch weather data
         const weatherUrl =
             `https://api.open-meteo.com/v1/forecast?latitude=${location.latitude}&longitude=${location.longitude}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m&timezone=auto`;
 
@@ -75,8 +86,11 @@ async function getWeather(city) {
             throw new Error("Weather information is unavailable.");
         }
 
+        if (currentSearch !== searchNumber) return;
+
         const current = weatherData.current;
 
+        // STEP 4: Display new weather information
         document.getElementById("cityName").textContent =
             `${location.name}, ${location.country}`;
 
@@ -96,18 +110,30 @@ async function getWeather(city) {
             getWeatherDescription(current.weather_code);
 
         weatherCard.hidden = false;
+        weatherCard.style.display = "block";
+
         message.textContent = "";
 
     } catch (error) {
+
+        if (currentSearch !== searchNumber) return;
+
         weatherCard.hidden = true;
+        weatherCard.style.display = "none";
+
         message.textContent = error.message;
 
     } finally {
-        searchButton.disabled = false;
+
+        if (currentSearch === searchNumber) {
+            searchButton.disabled = false;
+        }
     }
 }
 
+// Convert weather codes into descriptions
 function getWeatherDescription(code) {
+
     if (code === 0) return "Clear Sky";
     if ([1, 2, 3].includes(code)) return "Partly Cloudy";
     if ([45, 48].includes(code)) return "Foggy";
