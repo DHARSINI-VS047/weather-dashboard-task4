@@ -1,4 +1,4 @@
-# Weather Dashboard – Task 4
+# Weather Dashboard 
 
 ## Project Overview
 
@@ -92,10 +92,3 @@ weather-dashboard-task4/
 - Implementing error handling and input validation.
 - Creating a responsive web application.
 
-## Internship Details
-
-**Program:** VirtualWorks Full Stack Development Internship Program
-
-**Task:** Task 4 – Weather Dashboard
-
-**Status:** Completed
