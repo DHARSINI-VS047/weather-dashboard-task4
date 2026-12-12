@@ -10,8 +10,19 @@ weatherForm.addEventListener("submit", async function (event) {
 
     const city = cityInput.value.trim();
 
+    // Clear previous result immediately
+    weatherCard.hidden = true;
+    message.textContent = "";
+
+    // Reject empty input
     if (!city) {
         message.textContent = "Please enter a city name.";
+        return;
+    }
+
+    // Reject numbers and symbols without letters
+    if (!/\p{L}/u.test(city)) {
+        message.textContent = "Please enter a valid city name, not numbers.";
         return;
     }
 
@@ -21,17 +32,16 @@ weatherForm.addEventListener("submit", async function (event) {
 async function getWeather(city) {
     searchButton.disabled = true;
     message.textContent = "Fetching weather data...";
-    weatherCard.hidden = true;
 
     try {
-        // Step 1: Find city coordinates
+        // Find the city
         const geoUrl =
-            `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=en&format=json`;
+            `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=10&language=en&format=json`;
 
         const geoResponse = await fetch(geoUrl);
 
         if (!geoResponse.ok) {
-            throw new Error("Unable to find location.");
+            throw new Error("Unable to connect to the location service.");
         }
 
         const geoData = await geoResponse.json();
@@ -40,24 +50,33 @@ async function getWeather(city) {
             throw new Error("City not found. Please try another city.");
         }
 
-        const location = geoData.results[0];
+        // Find exact city name match
+        const location = geoData.results.find(
+            item => item.name.toLowerCase() === city.toLowerCase()
+        );
 
-        // Step 2: Get weather using latitude and longitude
+        if (!location) {
+            throw new Error("Exact city name not found. Please try again.");
+        }
+
+        // Fetch weather
         const weatherUrl =
             `https://api.open-meteo.com/v1/forecast?latitude=${location.latitude}&longitude=${location.longitude}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m&timezone=auto`;
 
         const weatherResponse = await fetch(weatherUrl);
 
         if (!weatherResponse.ok) {
-            throw new Error("Unable to fetch weather data.");
+            throw new Error("Unable to fetch weather information.");
         }
 
         const weatherData = await weatherResponse.json();
 
-        // Step 3: Extract current weather information
+        if (!weatherData.current) {
+            throw new Error("Weather information is unavailable.");
+        }
+
         const current = weatherData.current;
 
-        // Step 4: Display weather
         document.getElementById("cityName").textContent =
             `${location.name}, ${location.country}`;
 
@@ -80,13 +99,14 @@ async function getWeather(city) {
         message.textContent = "";
 
     } catch (error) {
+        weatherCard.hidden = true;
         message.textContent = error.message;
+
     } finally {
         searchButton.disabled = false;
     }
 }
 
-// Convert weather codes into readable descriptions
 function getWeatherDescription(code) {
     if (code === 0) return "Clear Sky";
     if ([1, 2, 3].includes(code)) return "Partly Cloudy";
